@@ -68,7 +68,7 @@ export default function AdminCategoriesPage() {
         <Card className="!p-0 overflow-hidden">
           {loading ? (
             <div className="space-y-0">
-              {[1, 2, 3].map((i) => <div key={i} className="h-14 border-b border-surface-700 animate-pulse bg-surface-800" />)}
+              {[1, 2, 3].map((i) => <div key={i} className="h-14 animate-pulse bg-surface-800" />)}
             </div>
           ) : categories.length === 0 ? (
             <div className="text-center py-12 text-surface-500">
@@ -78,7 +78,7 @@ export default function AdminCategoriesPage() {
             <div className="overflow-x-auto">
             <table className="w-full min-w-[760px]">
               <thead>
-                <tr className="border-b border-surface-700 bg-surface-900 text-left">
+                <tr className=" bg-surface-900 text-left">
                   <th className="px-5 py-3 text-xs font-semibold text-surface-400 uppercase">{t('categories.col.color')}</th>
                   <th className="px-5 py-3 text-xs font-semibold text-surface-400 uppercase">{t('categories.col.name')}</th>
                   <th className="px-5 py-3 text-xs font-semibold text-surface-400 uppercase">{t('categories.col.description')}</th>
@@ -88,7 +88,7 @@ export default function AdminCategoriesPage() {
               </thead>
               <tbody>
                 {categories.map((cat) => (
-                  <tr key={cat.id} className="border-b border-surface-700">
+                  <tr key={cat.id} className=" ">
                     <td className="px-5 py-3.5">
                       <div className="w-6 h-6 rounded-full" style={{ backgroundColor: cat.color }} />
                     </td>
@@ -129,7 +129,7 @@ export default function AdminCategoriesPage() {
                 type="color"
                 value={color}
                 onChange={(e) => setColor(e.target.value)}
-                className="w-10 h-10 rounded-lg border border-surface-600 cursor-pointer bg-transparent"
+                className="w-10 h-10 rounded-lg cursor-pointer bg-transparent"
               />
               <span className="text-sm text-surface-400 font-mono">{color}</span>
             </div>

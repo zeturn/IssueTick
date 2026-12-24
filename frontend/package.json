@@ -10,13 +10,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@zeturn/watercolor-core": "^1.2.8",
-    "@zeturn/watercolor-icons-lucide-react": "^1.2.8",
-    "@zeturn/watercolor-react": "^1.2.8",
+    "@zeturn/watercolor-core": "2.0.3",
+    "@zeturn/watercolor-icons-lucide-react": "2.0.3",
+    "@zeturn/watercolor-react": "2.0.3",
+    "lucide-react": "1.94.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "react-router-dom": "^7.14.2",
-    "watercolor-ui": "^1.2.8"
+    "watercolor-ui": "2.0.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -9,7 +9,8 @@ import TicketStatusBadge from '../components/ticket/TicketStatusBadge';
 import TicketPriorityBadge from '../components/ticket/TicketPriorityBadge';
 import Avatar from '../components/ui/Avatar';
 import Button from '../components/ui/Button';
-import { Button as WcButton } from '@zeturn/watercolor-react';
+import Plus from '@zeturn/watercolor-icons-lucide-react/Plus';
+import ArrowRight from '@zeturn/watercolor-icons-lucide-react/ArrowRight';
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -52,11 +53,7 @@ export default function DashboardPage() {
             </h1>
             <p className="text-sm text-surface-400 mt-1">{t('dashboard.welcome')}</p>
           </div>
-          <Button variant="primary" icon={
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-            </svg>
-          } onClick={() => navigate('/tickets/new')}>
+          <Button variant="primary" icon={<Plus size={18} strokeWidth={1.8} />} onClick={() => navigate('/tickets/new')}>
             {t('dashboard.createTicket')}
           </Button>
         </div>
@@ -75,9 +72,9 @@ export default function DashboardPage() {
         <Card>
           <CardHeader>
             <CardTitle>{t('dashboard.recent')}</CardTitle>
-            <WcButton variant="text" size="sm" onClick={() => navigate('/tickets')}>
-              {t('dashboard.viewAll')} &rarr;
-            </WcButton>
+            <Button variant="ghost" size="sm" icon={<ArrowRight size={18} strokeWidth={1.8} />} onClick={() => navigate('/tickets')}>
+              {t('dashboard.viewAll')}
+            </Button>
           </CardHeader>
 
           {loading ? (
@@ -108,7 +105,7 @@ export default function DashboardPage() {
                       <TicketStatusBadge status={ticket.status} />
                       <TicketPriorityBadge priority={ticket.priority} />
                     </div>
-                    <p className="text-sm font-medium text-surface-200 truncate group-hover:text-white transition-colors">
+                    <p className="text-sm font-medium text-surface-200 truncate group-hover:text-surface-100 transition-colors">
                       {ticket.title}
                     </p>
                   </div>

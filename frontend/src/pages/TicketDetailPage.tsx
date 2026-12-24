@@ -134,15 +134,7 @@ export default function TicketDetailPage() {
       <div className="space-y-5">
         {/* Back button + header */}
         <div>
-          <button
-            onClick={() => navigate('/tickets')}
-            className="flex items-center gap-2 text-sm text-surface-400 hover:text-surface-200 transition-colors mb-4 cursor-pointer"
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-            </svg>
-            {t('detail.back')}
-          </button>
+          <Button variant="ghost" onClick={() => navigate('/tickets')}>{t('detail.back')}</Button>
 
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -231,7 +223,7 @@ export default function TicketDetailPage() {
                         <div className={`
                           text-sm text-surface-300 whitespace-pre-wrap p-3 rounded-lg
                           ${comment.is_internal
-                            ? 'bg-amber-50 border border-amber-200'
+                            ? 'bg-amber-50  '
                             : 'bg-surface-900'
                           }
                         `}>
@@ -245,7 +237,7 @@ export default function TicketDetailPage() {
 
               {/* Add comment */}
               {!['closed', 'cancelled'].includes(ticket.status) && (
-                <div className="border-t border-surface-700/50 pt-4">
+                <div className=" pt-4">
                   <Textarea
                     placeholder={t('detail.replyPlaceholder')}
                     value={newComment}
@@ -260,7 +252,7 @@ export default function TicketDetailPage() {
                             type="checkbox"
                             checked={isInternal}
                             onChange={(e) => setIsInternal(e.target.checked)}
-                            className="rounded border-surface-600 bg-white text-primary-600 focus:ring-primary-500 cursor-pointer"
+                            className="rounded bg-white text-primary-600 focus:ring-primary-500 cursor-pointer"
                           />
                           {t('detail.internalNoteHint')}
                         </label>

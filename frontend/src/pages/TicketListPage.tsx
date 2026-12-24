@@ -107,7 +107,7 @@ export default function TicketListPage() {
           {loading ? (
             <div className="space-y-0">
               {[1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className="h-16 border-b border-surface-700 animate-pulse bg-surface-800" />
+                <div key={i} className="h-16 animate-pulse bg-surface-800" />
               ))}
             </div>
           ) : tickets.length === 0 ? (
@@ -119,7 +119,7 @@ export default function TicketListPage() {
             <div className="overflow-x-auto">
             <table className="w-full min-w-[920px]">
               <thead>
-                <tr className="border-b border-surface-700 bg-surface-900 text-left">
+                <tr className=" bg-surface-900 text-left">
                   <th className="px-5 py-3 text-xs font-semibold text-surface-400 uppercase tracking-wide">{t('tickets.col.ticket')}</th>
                   <th className="px-5 py-3 text-xs font-semibold text-surface-400 uppercase tracking-wide">{t('tickets.col.status')}</th>
                   <th className="px-5 py-3 text-xs font-semibold text-surface-400 uppercase tracking-wide">{t('tickets.col.priority')}</th>
@@ -133,7 +133,7 @@ export default function TicketListPage() {
                   <tr
                     key={ticket.id}
                     onClick={() => navigate(`/tickets/${ticket.id}`)}
-                    className="border-b border-surface-700 hover:bg-surface-900 transition-colors cursor-pointer group"
+                    className=" hover:bg-surface-900 transition-colors cursor-pointer group"
                   >
                     <td className="px-5 py-4">
                       <div>
@@ -184,7 +184,7 @@ export default function TicketListPage() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-between px-5 py-3 border-t border-surface-700/70">
+            <div className="flex items-center justify-between px-5 py-3 ">
               <span className="text-sm text-surface-500">
                 {t('tickets.page', { page, total: totalPages })}
               </span>

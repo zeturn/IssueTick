@@ -62,13 +62,13 @@ export default function AdminUsersPage() {
         <Card className="!p-0 overflow-hidden">
           {loading ? (
             <div className="space-y-0">
-              {[1, 2, 3].map((i) => <div key={i} className="h-16 border-b border-surface-700 animate-pulse bg-surface-800" />)}
+              {[1, 2, 3].map((i) => <div key={i} className="h-16 animate-pulse bg-surface-800" />)}
             </div>
           ) : (
             <div className="overflow-x-auto">
             <table className="w-full min-w-[860px]">
               <thead>
-                <tr className="border-b border-surface-700 bg-surface-900 text-left">
+                <tr className=" bg-surface-900 text-left">
                   <th className="px-5 py-3 text-xs font-semibold text-surface-400 uppercase">{t('users.col.user')}</th>
                   <th className="px-5 py-3 text-xs font-semibold text-surface-400 uppercase">{t('users.col.email')}</th>
                   <th className="px-5 py-3 text-xs font-semibold text-surface-400 uppercase">{t('users.col.role')}</th>
@@ -78,7 +78,7 @@ export default function AdminUsersPage() {
               </thead>
               <tbody>
                 {users.map((user) => (
-                  <tr key={user.id} className="border-b border-surface-700">
+                  <tr key={user.id} className=" ">
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-3">
                         <Avatar name={user.name || user.email} url={user.avatar_url} size="sm" />
@@ -120,7 +120,7 @@ export default function AdminUsersPage() {
       <Modal open={!!editUser} onClose={() => setEditUser(null)} title={t('users.modal.title')}>
         {editUser && (
           <div className="space-y-4">
-            <div className="flex items-center gap-3 p-3 bg-surface-900 rounded-lg border border-surface-700">
+            <div className="flex items-center gap-3 p-3 bg-surface-900 rounded-lg ">
               <Avatar name={editUser.name || editUser.email} url={editUser.avatar_url} />
               <div>
                 <p className="text-sm font-medium text-surface-200">{editUser.name || editUser.email}</p>

@@ -61,7 +61,7 @@ export default function AdminDashboardPage() {
           <StatCard label={t('admin.stat.open')} value={stats.open_tickets} color="text-amber-700" />
           <StatCard label={t('admin.stat.resolved')} value={stats.resolved_tickets} color="text-emerald-700" />
           <StatCard label={t('admin.stat.closed')} value={stats.closed_tickets} color="text-surface-300" />
-          <StatCard label={t('admin.stat.users')} value={stats.total_users} color="text-sky-700" />
+          <StatCard label={t('admin.stat.users')} value={stats.total_users} color="text-primary-700" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">

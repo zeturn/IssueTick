@@ -1,59 +1,70 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "@zeturn/watercolor-react/style.css";
 
 @theme {
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #2f7df6;
-  --color-primary-600: #1769e8;
-  --color-primary-700: #1156c4;
-  --color-primary-800: #17489a;
-  --color-primary-900: #173f7d;
-
-  --color-surface-50: #111827;
-  --color-surface-100: #1f2937;
-  --color-surface-200: #374151;
-  --color-surface-300: #4b5563;
-  --color-surface-400: #6b7280;
-  --color-surface-500: #9ca3af;
-  --color-surface-600: #d1d5db;
-  --color-surface-700: #e5e7eb;
-  --color-surface-800: #f3f4f6;
-  --color-surface-900: #f8fafc;
+  --color-primary-50: #f8faff;
+  --color-primary-100: #edf5ff;
+  --color-primary-200: #d7e9ff;
+  --color-primary-300: #b8d8ff;
+  --color-primary-400: #7fb4ff;
+  --color-primary-500: #3f8cff;
+  --color-primary-600: #0b6bdc;
+  --color-primary-700: #075fc4;
+  --color-primary-800: #0b4f9f;
+  --color-primary-900: #164e9e;
+  --color-surface-50: #111111;
+  --color-surface-100: #242424;
+  --color-surface-200: #414141;
+  --color-surface-300: #5b5b5b;
+  --color-surface-400: #777777;
+  --color-surface-500: #929292;
+  --color-surface-600: #b7b7b7;
+  --color-surface-700: #dedede;
+  --color-surface-800: #f0f0f0;
+  --color-surface-900: #f7f7f7;
   --color-surface-950: #ffffff;
-
-  --color-success: #008a45;
-  --color-warning: #b7791f;
-  --color-danger: #c81e1e;
-  --color-info: #1769e8;
-
-  --font-sans: 'Inter', 'Noto Sans SC', 'PingFang SC', system-ui, -apple-system, sans-serif;
-  --font-display: 'Inter', 'Noto Sans SC', 'PingFang SC', system-ui, -apple-system, sans-serif;
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.625rem;
+  --color-success: #267454;
+  --color-warning: #a66a17;
+  --color-danger: #b33c3c;
+  --color-info: #526c90;
+  --font-sans: Inter, system-ui, "Segoe UI", sans-serif;
+  --font-display: Inter, system-ui, "Segoe UI", sans-serif;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
 html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: #fff;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: #ffffff;
-  color: var(--color-surface-100);
+  background: var(--wc-surface-canvas);
+  color: var(--wc-text-primary);
+}
+
+:root {
+  --wc-border-default: transparent;
+  --wc-border-strong: transparent;
+  --wc-border-brand: transparent;
+}
+
+body *,
+body *::before,
+body *::after {
+  border: 0 !important;
 }
 
 button,
@@ -71,77 +82,209 @@ h4 {
   letter-spacing: 0;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--wc-text-primary, #222) 65%, transparent);
+  outline-offset: 3px;
 }
 
-::-webkit-scrollbar-track {
-  background: #f3f4f6;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #c9ced6;
-  border-radius: 999px;
-  border: 2px solid #f3f4f6;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #aeb5c0;
+.console-shell {
+  background: #fff;
 }
 
 .glass,
 .glass-light {
-  background: #ffffff;
-  border: 1px solid #eceef1;
+  border: 0 !important;
+  background: transparent;
+  box-shadow: none;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+.status-new { color: #485e7d; background: #edf1f7; }
+.status-assigned { color: #485e7d; background: #edf1f7; }
+.status-in_progress { color: #835717; background: #f8f2e8; }
+.status-pending_user { color: #8a542d; background: #f8eee8; }
+.status-resolved { color: #28654b; background: #eaf3ee; }
+.status-closed { color: #5d5d5d; background: #f0f0f0; }
+.status-cancelled { color: #8d4242; background: #f6eded; }
+
+.priority-low { color: #5d5d5d; background: #f0f0f0; }
+.priority-medium { color: #485e7d; background: #edf1f7; }
+.priority-high { color: #835717; background: #f8f2e8; }
+.priority-urgent { color: #8d4242; background: #f6eded; }
+
+.workspace-main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #fff;
 }
 
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-12px); }
-  to { opacity: 1; transform: translateX(0); }
+.issuetick-sidebar {
+  width: 68px !important;
+  background: #fff !important;
+  overflow: visible;
 }
 
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(12px); }
-  to { opacity: 1; transform: translateX(0); }
+.issuetick-sidebar .sidebar-nav-link {
+  position: relative;
+  display: flex;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  justify-content: center;
+  gap: 0;
+  padding: 10px;
+  margin: 4px auto;
+  overflow: visible;
 }
 
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.98); }
-  to { opacity: 1; transform: scale(1); }
+.issuetick-sidebar .sidebar-label {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 0;
+  z-index: 60;
+  display: block;
+  width: max-content;
+  max-width: 0;
+  overflow: hidden;
+  padding: 12px 0;
+  border-radius: 12px;
+  background: #f3f3f3;
+  color: var(--wc-text-primary, #242424);
+  opacity: 0;
+  white-space: nowrap;
+  transition: max-width 180ms ease, opacity 140ms ease, padding 180ms ease;
 }
 
-.animate-fade-in { animation: fadeIn 0.18s ease-out; }
-.animate-slide-in-left { animation: slideInLeft 0.18s ease-out; }
-.animate-slide-in-right { animation: slideInRight 0.18s ease-out; }
-.animate-scale-in { animation: scaleIn 0.14s ease-out; }
-
-.gradient-primary {
-  background: #1769e8;
+.issuetick-sidebar .sidebar-nav-link:hover .sidebar-label,
+.issuetick-sidebar .sidebar-nav-link:focus-visible .sidebar-label {
+  max-width: 18rem;
+  padding-inline: 14px;
+  opacity: 1;
 }
 
-.gradient-mesh {
-  background: #ffffff;
+.issuetick-sidebar .sidebar-nav-link[aria-current="page"] {
+  background: #ededed !important;
+  color: var(--wc-text-primary, #242424) !important;
 }
 
-.console-shell {
-  background: #ffffff;
+.issuetick-sidebar .sidebar-bottom {
+  padding: 8px;
 }
 
-.status-new { color: #1156c4; background: #eff6ff; }
-.status-assigned { color: #1769e8; background: #eff6ff; }
-.status-in_progress { color: #92400e; background: #fffbeb; }
-.status-pending_user { color: #9a3412; background: #fff7ed; }
-.status-resolved { color: #047857; background: #ecfdf5; }
-.status-closed { color: #4b5563; background: #f3f4f6; }
-.status-cancelled { color: #b91c1c; background: #fef2f2; }
+.wc-card {
+  border: 0 !important;
+  box-shadow: none !important;
+}
 
-.priority-low { color: #4b5563; background: #f3f4f6; }
-.priority-medium { color: #1156c4; background: #eff6ff; }
-.priority-high { color: #92400e; background: #fffbeb; }
-.priority-urgent { color: #b91c1c; background: #fef2f2; }
+.wc-btn.wc-icon-reveal-button {
+  min-width: 40px;
+  min-height: 40px;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  gap: 0;
+  justify-content: flex-start;
+  padding: 8px 10px;
+  overflow: hidden;
+  transition: gap 180ms ease, padding 180ms ease, background-color var(--wc-motion-fast) var(--wc-ease-standard), color var(--wc-motion-fast) var(--wc-ease-standard);
+}
+
+.wc-icon-reveal-button .wc-btn__start-icon {
+  display: inline-flex;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.wc-icon-reveal-button .wc-btn__content {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  transition: max-width 180ms ease, opacity 140ms ease;
+}
+
+.wc-btn.wc-icon-reveal-button:hover,
+.wc-btn.wc-icon-reveal-button:focus-visible {
+  gap: 8px;
+  padding-inline: 12px;
+}
+
+.wc-btn.wc-icon-reveal-button:hover .wc-btn__content,
+.wc-btn.wc-icon-reveal-button:focus-visible .wc-btn__content {
+  max-width: 18rem;
+  opacity: 1;
+}
+
+.wc-icon-reveal-button__label {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-btn.wc-icon-reveal-button,
+  .wc-icon-reveal-button .wc-btn__content,
+  .issuetick-sidebar .sidebar-label {
+    transition: none;
+  }
+}
+
+
+@media (max-width: 767px) {
+  .issuetick-sidebar { width: 100% !important; }
+  .issuetick-sidebar .sidebar-label { left: 50%; top: auto; bottom: calc(100% + 8px); transform: translateX(-50%); }
+}
+@media (min-width: 768px) {
+  .issuetick-sidebar { width: 68px !important; }
+  .issuetick-sidebar .sidebar-label { left: calc(100% + 8px); top: 0; bottom: auto; transform: none; }
+}
+
+body .wc-icon-button[aria-label],
+body .wc-slideover-close[aria-label],
+body .wc-modal__close[aria-label],
+body .wc-snackbar__close[aria-label] {
+  width: auto;
+  min-width: 40px;
+  max-width: calc(100vw - 32px);
+  gap: 0;
+  padding-inline: 10px;
+}
+
+body .wc-icon-button[aria-label]::after,
+body .wc-slideover-close[aria-label]::after,
+body .wc-modal__close[aria-label]::after,
+body .wc-snackbar__close[aria-label]::after {
+  content: attr(aria-label);
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  font: inherit;
+  transition: max-width 180ms ease, opacity 140ms ease;
+}
+
+body .wc-icon-button[aria-label]:hover,
+body .wc-icon-button[aria-label]:focus-visible,
+body .wc-slideover-close[aria-label]:hover,
+body .wc-slideover-close[aria-label]:focus-visible,
+body .wc-modal__close[aria-label]:hover,
+body .wc-modal__close[aria-label]:focus-visible,
+body .wc-snackbar__close[aria-label]:hover,
+body .wc-snackbar__close[aria-label]:focus-visible {
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding-inline: 12px;
+}
+
+body .wc-icon-button[aria-label]:hover::after,
+body .wc-icon-button[aria-label]:focus-visible::after,
+body .wc-slideover-close[aria-label]:hover::after,
+body .wc-slideover-close[aria-label]:focus-visible::after,
+body .wc-modal__close[aria-label]:hover::after,
+body .wc-modal__close[aria-label]:focus-visible::after,
+body .wc-snackbar__close[aria-label]:hover::after,
+body .wc-snackbar__close[aria-label]:focus-visible::after {
+  max-width: 14rem;
+  opacity: 1;
+}

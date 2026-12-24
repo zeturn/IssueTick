@@ -198,11 +198,12 @@ async def callback(request: Request, db: Session = Depends(get_db)):
         payload = {
             "grant_type": "authorization_code",
             "client_id": settings.BASALT_CLIENT_ID,
-            "client_secret": settings.BASALT_CLIENT_SECRET,
             "redirect_uri": settings.BASALT_REDIRECT_URI,
             "code": code,
             "code_verifier": verifier,
         }
+        if settings.BASALT_CLIENT_SECRET:
+            payload["client_secret"] = settings.BASALT_CLIENT_SECRET
         token_resp = await client.post(
             f"{settings.BASALT_BASE_URL}/api/v1/oauth/token",
             data=payload,

@@ -64,15 +64,7 @@ export default function CreateTicketPage() {
     <Layout>
       <div className="max-w-3xl">
         <div className="mb-6">
-          <button
-            onClick={() => navigate(-1)}
-            className="flex items-center gap-2 text-sm text-surface-400 hover:text-surface-200 transition-colors mb-4 cursor-pointer"
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-            </svg>
-            {t('create.back')}
-          </button>
+          <Button variant="ghost" onClick={() => navigate(-1)}>{t('create.back')}</Button>
           <h1 className="text-3xl font-bold text-surface-100">{t('create.title')}</h1>
           <p className="text-surface-400 mt-1">{t('create.subtitle')}</p>
         </div>
@@ -80,7 +72,7 @@ export default function CreateTicketPage() {
         <Card>
           <form onSubmit={handleSubmit} className="space-y-5">
             {error && (
-              <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
+              <div className="p-3 rounded-lg bg-red-50 text-red-700 text-sm">
                 {error}
               </div>
             )}
