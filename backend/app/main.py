@@ -10,6 +10,7 @@ from app.routers.tickets import router as tickets_router
 from app.routers.comments import router as comments_router
 from app.routers.categories import router as categories_router
 from app.routers.admin import router as admin_router, upload_router
+from app.routers.support import router as support_router
 
 app = FastAPI(
     title="IssueTick API",
@@ -37,6 +38,7 @@ app.include_router(comments_router)
 app.include_router(categories_router)
 app.include_router(admin_router)
 app.include_router(upload_router)
+app.include_router(support_router)
 
 
 @app.on_event("startup")
