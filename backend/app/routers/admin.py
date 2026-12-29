@@ -187,6 +187,13 @@ async def download_attachment(
     if not attachment:
         raise HTTPException(status_code=404, detail="Attachment not found")
 
+    # Access control: same rule as viewing the ticket it belongs to
+    ticket = attachment.ticket
+    if current_user.role == "user" and ticket.creator_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Access denied")
+    if current_user.role == "handler" and current_user.id not in (ticket.assignee_id, ticket.creator_id):
+        raise HTTPException(status_code=403, detail="Access denied")
+
     filepath = os.path.join(settings.UPLOAD_DIR, attachment.filepath)
     if not os.path.exists(filepath):
         raise HTTPException(status_code=404, detail="File not found on disk")
