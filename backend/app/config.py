@@ -39,6 +39,12 @@ class Settings:
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./issuetick.db")
     UPLOAD_DIR: str = os.getenv("UPLOAD_DIR", "./uploads")
     MAX_UPLOAD_SIZE: int = 10 * 1024 * 1024  # 10MB
+    SUPPORT_INTEGRATION_TOKEN: str = os.getenv("SUPPORT_INTEGRATION_TOKEN", "")
+    SUPPORT_TICKET_URL_BASE: str = os.getenv("SUPPORT_TICKET_URL_BASE", "")
+
+    def support_ticket_url_base(self) -> str:
+        configured = (self.SUPPORT_TICKET_URL_BASE or "").strip()
+        return configured or self.FRONTEND_URL
 
     def database_url(self) -> str:
         mysql_host = os.getenv("MYSQL_HOST", "").strip()

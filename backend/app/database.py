@@ -28,4 +28,7 @@ def get_db():
 
 def init_db():
     """Create all tables."""
+    # Import mappings so create_all sees new support tables on existing deployments.
+    from app import models  # noqa: F401
+
     Base.metadata.create_all(bind=engine)
